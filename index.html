@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(localStorage.getItem("bwc-theme")==="dark")d.setAttribute("data-theme","dark")}catch(e){}})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<title>Build With Chidi | Websites & AI Solutions</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23092D25'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23A3E635' stroke-width='3.2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAACpUlEQVR4nOxWTWgTQRSe3Z0kbtJWaktT2tSYJrEt0hQPbaoHaSt48eTBU8EfEC/SSwuKeBEvRdEieBAUoQqe9OJRLBQP2lKF0BZpYpom5s9aC5Wav92dnXWW3ULobnZTpXjJd3o78818896893Yg2+sH+wka7DNqAv9fAJoyGAgCQYvbT7u8jNsv879FUTomJiLi8ickIpPllHGa+nvhxXG2pY3Rnd3Iis+nitFl9DcCrAOMjrEDwzZghoVZ7uWjYjGvP1sxRKNj9oFhq2JzJfz2FUdiklwVyedhH+PpYs6ct9kOyFdIDiFJ1LO7Bd19GIuzSTvadwKeu8wqdmRRmLqRX5pHG1nMlYgYiQz+uiTOz/BE5lCLHD2Xh0nF0Hoaa7fSyaL6g+DShF2xY1+EB9dzW5uSlkYG703k4hH1Ai6M2x31oCqB4Gmro14e5znpySRxnAIVQT2dzBMaseoa6OBOSE0EOrxqzoQ+CFs/JWCIze/S4hyv2C4vszeBtRWzJFdoYXHXQiMBGoI2994E4mGV1u6hASWZCJQDY1ANkFC2HUOZCGAEMgkjl7UgZaEYmTjGGp91PEit7gj4qhRQqzUVE7WzegJrKm9wxNrQaJCjMgihf8ii2MkqBUiJ5rbl8JNquHrLAYBBpkqEoBTN9i+8MMtrGTqtQuDBj7TYPyRXTZOTPhqA4RAqaTpNYzN17bajK6Ae//GdXDYhVSVAQLpKawfVfkQObnMrc+qslWaA1UaVCpi1U75jcHDEcuWm3elSoz83w717rXN8YNSu6+SOdPykFZgh9JGfvl+o1K71PSBAPPj8XljPoO4+SM6uy8n/xi8eFt5Mc+WlsAuU6cMLWiTyp/T0wM5uprMHEqnYCiLtgdR5MoqQYJJmVO1lVxP4Z/wBAAD//zOofTcAAAAGSURBVAMAB2b1igNJm4MAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="description" content="Build With Chidi creates professional websites and practical AI solutions that help businesses work smarter and serve customers better.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f4f6f8;--card:#fff;--ink:#10151b;--muted:#5d6874;--line:#e2e7ec;--teal:#14604c;--teal-soft:#e8f1ed;--radius:18px;
+/* theme tokens — light values equal the original hard-coded colours */
+--teal-solid:#092d25;--teal-rgb:20,96,76;--on-ink:#fff;--chrome:#f1f3f5;--chrome-dot:#c4cbd1;--line-2:#dce3e8;--line-3:#e5e9ed;--faint:#5d6874;--subtle:#5d6874;--text-2:#46515b;--text-3:#26323a;--panel:#eaf0f1;--panel2:#e8f1ed;--device:#171b1e;--screen:#fff;--chatbg:#fbfcfc;--bubble:#f0f5f4;--label:#5d6874;--ph:#5d6874;--homebar:#25292c;--ok:#16865b;--nav-sep:#edf0f2;--guide:#9aa5ad;--sk1:#e6ecef;--sk2:#f3f6f7;--sk3:#edf1f3;
+--shadow-lg:0 28px 70px rgba(16,21,27,.12);--shadow-md:0 14px 35px #10151b15;--shadow-dev:0 25px 50px #10151b35;--shadow-nav:0 14px 24px rgba(16,21,27,.08);--shadow-hover:0 10px 22px rgba(16,21,27,.14);--shadow-card:0 18px 40px rgba(16,21,27,.08);--line-hover:#cfdfd8;
+--foot-bg:#10151b;--foot-link:#e9eef1;--foot-fg:#f5f7f8;--foot-muted:#9aa5ae;--foot-head:#7f8b96;--foot-word:#f5f7f8;--foot-accent:#8fcbb6;
+--band-bg:#092d25;--band-fg:#fff;--band-muted:#c9dad3;--band-btn:#fff;--band-btn-fg:#10151b;--band-border:#59636b;--band-btn-hover:#e8f1ed}
+/* Dark theme — same tokens, dark values (brand teal lightened where used as text) */
+html[data-theme="dark"]{color-scheme:dark;--bg:#10151b;--soft:#171e25;--card:#1d262e;--ink:#f5f7f8;--muted:#aab5bf;--line:#303b45;--teal:#8fcbb6;--teal-soft:#12332b;
+--teal-solid:#14604c;--teal-rgb:143,203,182;--on-ink:#10151b;--chrome:#232d36;--chrome-dot:#3b4854;--line-2:#303b45;--line-3:#303b45;--faint:#8b97a2;--subtle:#8794a0;--text-2:#c3ccd4;--text-3:#dde4e9;--panel:#18222a;--panel2:#152720;--device:#0a0d10;--screen:#141b21;--chatbg:#10171d;--bubble:#222d36;--label:#8a96a1;--ph:#8b96a0;--homebar:#47535e;--ok:#3dcf97;--nav-sep:#252f38;--guide:#6a7782;--sk1:#2f3b45;--sk2:#232e37;--sk3:#2a3640;
+--shadow-lg:0 28px 70px rgba(0,0,0,.45);--shadow-md:0 14px 35px rgba(0,0,0,.4);--shadow-dev:0 25px 50px rgba(0,0,0,.55),0 0 0 1px #303b45;--shadow-nav:0 14px 24px rgba(0,0,0,.4);--shadow-hover:0 10px 22px rgba(0,0,0,.4);--shadow-card:0 18px 40px rgba(0,0,0,.35);--line-hover:#3d6a5a;
+--foot-bg:#0a0d11;
+--band-bg:#092d25;--band-fg:#fff;--band-muted:#c9dad3;--band-btn:#fff;--band-btn-fg:#10151b;--band-border:rgba(255,255,255,.4);--band-btn-hover:#e8f1ed}
+html[data-theme="dark"] .preview-tile,html[data-theme="dark"] .u-tile,html[data-theme="dark"] .sk-tile{filter:brightness(.8) saturate(.92)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0;color:var(--muted)}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{background:var(--bg);position:sticky;top:0;z-index:1001}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative}
+.brand{font:700 .94rem "Space Grotesk",sans-serif;letter-spacing:.19em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--teal)}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:.84rem}
+.navlinks a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 20px;background:var(--ink);color:var(--on-ink);text-decoration:none;font-size:.86rem;font-weight:600;border:1px solid var(--ink);border-radius:8px}
+.navlinks .btn{background:var(--card);color:var(--ink);border-color:var(--line)}
+.navlinks .btn:hover{background:var(--soft)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.teal{background:var(--teal-solid);border-color:var(--teal-solid);color:#fff}
+ .menu-toggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.menu-btn{display:none;align-items:flex-end;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;transition:border-color .25s ease}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .2s ease,width .3s var(--ease)}
+.menu-btn span:nth-child(2){width:13px;background:var(--teal)}
+.menu-btn:hover{border-color:var(--teal)}
+/* open state: the three bars become a plain X (cancel) */
+.menu-toggle:checked + .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle:checked + .menu-btn span:nth-child(2){opacity:0;width:0}
+.menu-toggle:checked + .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}.menu-toggle:focus-visible + .menu-btn{outline:2px solid var(--teal);outline-offset:4px}
+.menu-btn:focus-visible{outline:2px solid var(--teal);outline-offset:5px}
+.menu-btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:58px;align-items:center;padding:90px 0 82px}
+
+
+.hero h1{font-size:clamp(3.1rem,6.2vw,5.5rem);font-weight:500;letter-spacing:-.065em;line-height:.99;max-width:650px}
+.hero h1 span:not(.orbit){color:var(--teal)}
+.hero-copy{font-size:1.05rem;max-width:510px;margin:25px 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.trustline{display:flex;align-items:center;gap:13px;margin-top:32px;color:var(--muted);font-size:.78rem}
+.trustline b{color:var(--ink);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+.hero-visual{position:relative;padding:15px 0 22px 12px}
+.browser{background:var(--card);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg);transform:rotate(1deg)}
+.browser-top{height:42px;background:var(--chrome);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 14px;gap:7px}
+.browser-top i{width:8px;height:8px;border-radius:50%;background:var(--chrome-dot)}
+.address{margin:auto;background:var(--card);border:1px solid var(--line-3);border-radius:5px;padding:4px 42px;color:var(--faint);font-size:.65rem}
+.browser-page{padding:22px}
+.mini-nav{display:flex;justify-content:space-between;align-items:center;font-size:.62rem;font-weight:700;letter-spacing:.12em;margin-bottom:20px}
+.mini-nav small{font-weight:400;letter-spacing:0;color:var(--muted)}
+.mini-hero{background:var(--teal-soft);border-radius:10px;padding:26px 23px;min-height:175px;display:flex;flex-direction:column;justify-content:center}
+.mini-hero small{font-size:.58rem;letter-spacing:.14em;color:var(--teal);font-weight:700;margin-bottom:10px}
+.mini-hero h3{font-size:1.65rem;max-width:280px;font-weight:500;letter-spacing:-.04em}
+.mini-hero p{font-size:.66rem;margin:9px 0 15px;max-width:260px}
+.mini-cta{background:var(--ink);color:var(--on-ink);padding:7px 11px;font-size:.58rem;width:max-content}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.preview-tile{height:86px;border-radius:7px;background:#c5d6cd}
+.preview-tile:nth-child(2){background:#e0d8cb}
+.preview-tile:nth-child(3){background:#cbd8de}
+
+
+
+section{padding:82px 0}
+section.soft{background:var(--soft)}
+#about+#contact{padding-top:0}
+.section-head{max-width:760px;margin-bottom:42px}
+
+.section-head h2{font-size:clamp(2.35rem,4.5vw,3.8rem);font-weight:500;letter-spacing:-.055em}
+.section-head p{font-size:.98rem;margin-top:17px;max-width:680px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pillar{border:1px solid var(--line);background:var(--card);padding:30px;border-radius:var(--radius);min-height:330px;display:flex;flex-direction:column}
+
+
+
+
+.pillar h3{font-size:1.65rem;font-weight:500;letter-spacing:-.035em;margin-bottom:12px}
+.pillar p{max-width:470px;font-size:.92rem}
+.pillar ul{padding:0;margin:22px 0 25px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.pillar li{font-size:.82rem;color:var(--text-2);display:flex;gap:8px;align-items:flex-start}
+
+.pillar .learn{margin-top:auto;color:var(--teal);text-decoration:none;font-size:.85rem;font-weight:700}
+.service-layout{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.service-layout.reverse{direction:rtl}.service-layout.reverse>*{direction:ltr}
+.service-copy h2{font-size:clamp(2.4rem,4.6vw,3.8rem);font-weight:500;letter-spacing:-.055em;margin-bottom:18px}
+.service-copy>p{max-width:490px;margin-bottom:25px}
+.service-list{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px;margin:28px 0}
+.service-list div{padding-top:12px}
+.service-list b{font-size:.86rem;display:block;margin-bottom:4px}
+.service-list small{font-size:.76rem;color:var(--muted);line-height:1.5;display:block}
+.service-includes{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:22px 0 25px;padding:17px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.service-includes b{grid-column:1/-1;font-size:.82rem}
+.service-includes span{font-size:.76rem;color:var(--muted);display:flex;gap:7px;align-items:flex-start}
+.service-includes span:before{content:"✓";color:var(--teal);font-weight:700}
+.visual-panel{background:var(--panel);border-radius:24px;padding:26px;min-height:410px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.visual-panel.teal-panel{background:var(--panel2)}
+.device{width:258px;background:var(--device);border-radius:35px;padding:8px;box-shadow:var(--shadow-dev);position:relative}
+.device-screen{background:var(--screen);border-radius:28px;overflow:hidden;min-height:430px}
+.device-status{height:35px;display:flex;justify-content:space-between;padding:12px 18px 0;font-size:.58rem;font-weight:700}
+.app-head{padding:18px 16px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.app-avatar{width:34px;height:34px;border-radius:11px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700}
+.app-head b{font-size:.75rem;display:block}.app-head small{font-size:.62rem;color:var(--ok)}
+.chat-content{padding:17px 13px;display:grid;gap:12px;background:var(--chatbg)}
+.chat-label{font-size:.59rem;color:var(--label);margin:0 0 -7px 4px}
+.bubble{padding:10px 12px;border-radius:13px;font-size:.65rem;line-height:1.5;max-width:92%;background:var(--bubble);border-bottom-left-radius:4px;color:var(--text-3)}
+.bubble.user{margin-left:auto;background:var(--teal-soft);border-bottom-left-radius:13px;border-bottom-right-radius:4px}
+.chat-input{margin:10px 12px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.62rem;color:var(--ph);display:flex;justify-content:space-between}
+.chat-input span:last-child{background:var(--teal-solid);color:#fff;padding:2px 7px;border-radius:6px}
+.device-home{height:4px;width:75px;border-radius:4px;background:var(--homebar);margin:8px auto}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.who-card{padding:28px;background:var(--soft);border-radius:var(--radius)}
+
+.who-card h3{font-size:1.2rem;margin-bottom:10px}.who-card p{font-size:.9rem}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.process-card{background:var(--card);border:1px solid var(--line);padding:22px 19px;border-radius:13px;min-height:190px}
+.process-card b{font:500 1.7rem "Space Grotesk";color:var(--teal);display:block;margin-bottom:22px}
+.process-card h3{font-size:1rem;margin-bottom:8px}.process-card p{font-size:.78rem}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.about-mark{background:var(--teal-soft);min-height:260px;border-radius:20px;display:grid;place-items:center;text-align:center;padding:30px}
+.about-mark strong{font:600 clamp(2rem,4vw,3.2rem)/1 "Space Grotesk";letter-spacing:-.07em}
+.about-mark small{display:block;color:var(--teal);font-size:.7rem;letter-spacing:.18em;margin-top:12px}
+.about-copy h2{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:500;letter-spacing:-.05em;margin-bottom:18px}
+.about-copy p+p{margin-top:14px}
+.contact-band{background:var(--band-bg);color:var(--band-fg);border-radius:20px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+
+.contact-band h2{font-size:clamp(2.3rem,4.5vw,3.8rem);font-weight:500;letter-spacing:-.055em;max-width:620px}
+.contact-band p{color:var(--band-muted);margin-top:15px;max-width:560px}
+.contact-actions{display:flex;flex-direction:column;gap:12px}
+.contact-actions .btn{background:var(--band-btn);color:var(--band-btn-fg);border-color:var(--band-btn)}
+.contact-actions .btn.secondary{background:transparent;color:var(--band-fg);border-color:var(--band-border)}
+@media(max-width:900px){
+ 
+ .navlinks{display:none !important;position:absolute;top:78px;left:-22px;right:-22px;background:var(--bg);border-top:2px solid var(--teal);border-bottom:1px solid var(--line);padding:15px 22px 22px;z-index:1100;flex-direction:column;align-items:stretch;gap:0;box-shadow:var(--shadow-nav)}
+ #menuToggle:checked ~ .navlinks{display:flex !important;visibility:visible;opacity:1;pointer-events:auto}.navlinks a{padding:12px 0;border-bottom:1px solid var(--nav-sep)}.navlinks .btn{margin-top:14px}
+ .menu-btn{display:flex}.hero{grid-template-columns:1fr;gap:35px;padding:65px 0}.hero-visual{max-width:650px;width:100%;margin:auto}
+ .service-layout,.service-layout.reverse{grid-template-columns:1fr;gap:32px;direction:ltr}
+ .about-grid{grid-template-columns:1fr;gap:30px}.about-mark{min-height:210px}
+ .contact-band{grid-template-columns:1fr}.contact-actions{flex-direction:row;flex-wrap:wrap}
+}
+@media(max-width:650px){
+ .wrap{width:min(100% - 36px,1120px)}
+ section{padding:62px 0}
+ .hero{padding:53px 0 58px}.hero h1{font-size:clamp(2.8rem,13vw,4.1rem)}
+ .hero-copy{font-size:.96rem}
+ .address{padding:4px 20px}
+ .browser-page{padding:14px}.mini-hero{padding:20px 17px;min-height:155px}.mini-hero h3{font-size:1.35rem}.preview-tile{height:64px}
+ 
+ .pillars{grid-template-columns:1fr}.pillar{padding:24px;min-height:0}.pillar ul{grid-template-columns:1fr 1fr}
+ .section-head h2,.service-copy h2{font-size:2.45rem}
+ .visual-panel{min-height:370px;padding:18px}
+ .device{transform:scale(.88);transform-origin:center}
+ .who-grid{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr 1fr}
+ .contact-band{padding:30px 23px}
+ .contact-actions{flex-direction:column}
+ .service-includes{grid-template-columns:1fr}
+}
+@media(max-width:390px){.process{grid-template-columns:1fr}.pillar ul,.service-list{grid-template-columns:1fr}.brand{font-size:.8rem}}
+
+
+
+
+
+/* =====================================================================
+   MOTION LAYER — animation only. No existing styles were changed.
+   Uses the individual `translate` / `scale` properties so existing
+   transforms (hero browser tilt, mobile phone scale) are preserved.
+   ===================================================================== */
+:root{--ease:cubic-bezier(.22,.7,.2,1)}
+main{overflow-x:clip}
+
+/* ---- Scroll reveals (only active when JS is running) ---- */
+.js .reveal{opacity:0;translate:0 16px;transition:opacity .35s var(--ease) var(--d,0s),translate .35s var(--ease) var(--d,0s),scale .35s var(--ease) var(--d,0s)}
+.js .reveal.reveal-left{translate:-16px 0}
+.js .reveal.reveal-right{translate:16px 0}
+.js .reveal.reveal-scale{translate:0 16px;scale:.965}
+.js .reveal.in{opacity:1;translate:0 0;scale:1}
+@media(max-width:900px){.js .reveal.reveal-left,.js .reveal.reveal-right{translate:0 16px}}
+
+/* ---- Existing website preview: staged build-in ---- */
+.dm{transition:opacity .6s var(--ease) var(--dd,0s),translate .6s var(--ease) var(--dd,0s),scale .6s var(--ease) var(--dd,0s)}
+.is-empty .dm{opacity:0;translate:0 10px}
+.is-empty .preview-tile.dm{translate:0 0;scale:.9}
+
+/* ---- Website Development: browser search demo (moved from hero) ---- */
+#websites .browser{position:relative}
+.browser-page{position:relative}
+#websites .address{position:relative;display:flex;align-items:center;width:min(236px,68%);padding:4px 6px 4px 12px;text-align:left;white-space:nowrap}
+.addr-caret{display:none;width:1px;height:.9em;background:var(--teal);margin-left:1px;flex:none}
+.addr-caret.on{display:block;animation:caretBlink 1s steps(1) infinite}
+.addr-go{margin-left:auto;flex:none;width:18px;height:18px;border-radius:5px;background:var(--teal-solid);color:#fff;display:grid;place-items:center;opacity:0;scale:.8;transition:opacity .25s ease,scale .2s ease}
+.addr-go.on{opacity:1;scale:1}
+.addr-go.press{scale:.84}
+.addr-go svg{width:10px;height:10px}
+.addr-go .spin{display:none;width:9px;height:9px;border:1.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.addr-go.loading svg{display:none}.addr-go.loading .spin{display:block}
+.demo-bar{position:absolute;left:0;top:40px;height:2px;width:0;background:var(--teal);opacity:0;z-index:3}
+.demo-cursor{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;filter:drop-shadow(0 2px 3px rgba(16,21,27,.28))}
+.demo-cursor svg{display:block;width:20px;height:20px}
+.demo-cursor path{fill:var(--ink);stroke:var(--card)}
+.demo-ripple{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid var(--teal);z-index:4;pointer-events:none;animation:ripple .6s ease-out both}
+.bp-skel{position:absolute;inset:0;padding:inherit;background:var(--card);z-index:2;transition:opacity .5s ease}
+.bp-skel.off{opacity:0;pointer-events:none}
+.bp-skel.off>*{animation-play-state:paused}
+.bp-skel>*{animation:skPulse 1.6s ease-in-out infinite}
+.sk-nav{display:flex;justify-content:space-between;align-items:center;height:16px;margin-bottom:20px}
+.sk-nav span,.sk-hero span{display:block;height:8px;border-radius:4px;background:var(--sk1)}
+.sk-nav span:first-child{width:78px}.sk-nav span:last-child{width:150px}
+.sk-hero{border-radius:10px;background:var(--sk2);min-height:175px;padding:26px 23px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sk-hero .w1{width:62%;height:14px}.sk-hero .w2{width:44%;height:14px}.sk-hero .w3{width:52%;margin-top:6px}
+.sk-tile{height:86px;border-radius:7px;background:var(--sk3)}
+@media(max-width:650px){#websites .address{width:min(190px,64%)}.sk-hero{min-height:155px;padding:20px 17px}.sk-tile{height:64px}}
+
+/* ---- Hero: "Ideas. Built into reality." ---- */
+.idea{position:relative;container-type:inline-size;width:100%;max-width:520px;aspect-ratio:516/456;margin:0 auto;background:var(--card);border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.idea .u,.idea .spark,.idea .ring{position:absolute}
+.u-top{background:var(--chrome);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1.4cqw;padding-left:5.2cqw}
+.u-top i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:var(--chrome-dot)}
+.u-brand{display:flex;align-items:center;white-space:nowrap;line-height:1;font:700 max(7.5px,1.85cqw) "Space Grotesk",sans-serif;letter-spacing:.19em}
+.u-brand span{color:var(--teal)}
+.u-links{display:flex;align-items:center;justify-content:flex-end;gap:3cqw;white-space:nowrap;color:var(--muted);font:500 max(7px,1.75cqw) Inter,sans-serif}
+.u-hero{background:var(--teal-soft);border-radius:2.4cqw}
+.u-orb{border-radius:50%;background:var(--teal-solid);box-shadow:0 0 0 1.6cqw rgba(var(--teal-rgb),.08),0 1.6cqw 3cqw rgba(var(--teal-rgb),.24)}
+.u-h{font:500 6.1cqw/1.08 "Space Grotesk",sans-serif;letter-spacing:-.045em;color:var(--ink)}
+.u-btn{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--on-ink);border-radius:99px;white-space:nowrap;font:600 max(7px,1.65cqw) Inter,sans-serif}
+.u-tile{border-radius:1.5cqw;background:#c5d6cd}
+.u-tile.t2{background:#e0d8cb}
+.u-tile.t3{background:#cbd8de}
+.u-tile:after{content:"";position:absolute;left:8%;bottom:9%;width:38%;height:.9cqw;border-radius:1cqw;background:rgba(255,255,255,.75)}
+@container (max-width:430px){.u-links,.bp-nav{display:none}}
+@media(max-width:900px){.hero-visual{max-width:552px}}
+/* blueprint layer (hidden in the static, finished state) */
+.bp-svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.bp,.gd{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.bp{stroke:var(--teal);stroke-width:2.4;opacity:.8;transition:stroke-dashoffset 1s var(--ease) calc(var(--i,0)*.15s),opacity .8s ease}
+.bp.gy{stroke:var(--guide)}
+.gd{stroke:var(--guide);stroke-width:1.6;opacity:.55;transition:stroke-dashoffset 1.1s var(--ease)}
+
+.spark,.ring{display:none;pointer-events:none}
+.spark{left:50%;top:50%;width:1.7cqw;height:1.7cqw;margin:-.85cqw 0 0 -.85cqw;border-radius:50%;background:var(--teal);box-shadow:0 0 0 .7cqw rgba(var(--teal-rgb),.12),0 0 1.6cqw rgba(var(--teal-rgb),.28);opacity:0;scale:.2;transition:opacity .6s ease,scale .7s var(--ease),left 1.1s var(--ease),top 1.1s var(--ease)}
+.ring{left:50%;top:50%;width:1.7cqw;height:1.7cqw;margin:-.85cqw 0 0 -.85cqw;border-radius:50%;border:1px solid var(--teal);opacity:0}
+.ring.ring2{left:79%;top:38.46%;width:16%;height:auto;aspect-ratio:1;margin:0;translate:-50% -50%}
+
+/* animated state — only applied by JS, so the static page is the finished interface */
+.idea.anim .spark,.idea.anim .ring{display:block}
+.idea.anim .bp-svg{opacity:1}
+.idea.anim .u{opacity:0;translate:0 1.4cqw;transition:opacity .8s var(--ease) calc(var(--k,0)*.1s),translate .8s var(--ease) calc(var(--k,0)*.1s),scale .8s var(--ease) calc(var(--k,0)*.1s)}
+.idea.anim .u-orb{scale:.55}
+.idea.p-spark .spark{opacity:1;scale:1}
+.idea.p-spark .ring:not(.ring2){animation:ideaRipple 1.8s var(--ease) .3s forwards}
+.idea.p-guides .spark{left:79%;top:38.46%}
+
+.idea.p-guides .gd,.idea.p-draw .bp{stroke-dashoffset:0}
+.idea.p-build .u{opacity:1;translate:0 0;scale:1}
+.idea.p-build .bp,.idea.p-build .gd{opacity:0;transition:opacity .9s ease .1s}
+
+.idea.p-build .spark{opacity:0;scale:.6;transition:opacity .6s ease .1s,scale .6s ease .1s}
+.idea.p-done .ring2{animation:ideaPulse 1.7s var(--ease) .1s forwards}
+
+.idea.out .u{opacity:0;transition:opacity .6s ease;transition-delay:0s}
+.idea.nt,.idea.nt *{transition:none!important;animation:none!important}
+@keyframes ideaRipple{from{scale:1;opacity:.55}to{scale:16;opacity:0}}
+@keyframes ideaPulse{from{scale:1;opacity:.55}to{scale:2;opacity:0}}
+
+
+/* ---- AI Solutions: existing chat plays back in place ---- */
+.chat-content{position:relative}
+.cm{opacity:0;translate:0 10px;scale:.96;transform-origin:left bottom;transition:opacity .45s var(--ease),translate .45s var(--ease),scale .45s var(--ease)}
+.cm.user{transform-origin:right bottom}
+.cm.show{opacity:1;translate:0 0;scale:1}
+.bubble.typing{position:absolute;margin:0;width:auto;max-width:none;display:flex;gap:4px;align-items:center;padding:13px 14px;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.bubble.typing.on{opacity:1}
+.bubble.typing span{width:5px;height:5px;border-radius:50%;background:#8fa3a1;animation:typingDot 1.1s ease-in-out infinite}
+.bubble.typing span:nth-child(2){animation-delay:.15s}.bubble.typing span:nth-child(3){animation-delay:.3s}
+.chat-input{transition:border-color .2s ease}
+.chat-input span:last-child{transition:scale .15s ease}
+.chat-input span:first-child.typing-in{flex:1;min-width:0;overflow:hidden;display:flex;justify-content:flex-end;white-space:nowrap;color:var(--text-3);margin-right:8px}
+.chat-input i{font-style:normal}
+.chat-input .typing-in i:after{content:"";display:inline-block;width:1px;height:.9em;background:var(--teal);margin-left:1px;vertical-align:-.1em;animation:caretBlink 1s steps(1) infinite}
+.chat-input.tap{border-color:var(--teal)}.chat-input.tap span:last-child{scale:.86}
+
+/* ---- Hover effects (pointer devices only) ---- */
+.btn{transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s ease,border-color .2s ease,color .2s ease}
+
+@media(hover:hover){
+ .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+ .btn:active{transform:translateY(0);box-shadow:none}
+ .btn.secondary:hover{background:var(--soft)}
+ .contact-actions .btn:hover{background:var(--band-btn-hover)}
+ .contact-actions .btn.secondary:hover{background:rgba(255,255,255,.08);border-color:#8a949b}
+ .pillar,.process-card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s ease}
+ .pillar:hover,.process-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-card);border-color:var(--line-hover)}
+
+ 
+}
+
+@keyframes caretBlink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{from{transform:scale(.3);opacity:.7}to{transform:scale(1.25);opacity:0}}
+@keyframes skPulse{50%{opacity:.55}}
+@keyframes typingDot{0%,60%,100%{opacity:.35;translate:0 0}30%{opacity:1;translate:0 -2px}}
+
+/* ---- Theme toggle ---- */
+.theme-toggle{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s ease,color .2s ease}
+.js .theme-toggle{display:inline-flex}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .i-sun{display:none}
+html[data-theme="dark"] .theme-toggle .i-moon{display:none}
+html[data-theme="dark"] .theme-toggle .i-sun{display:block}
+.theme-toggle:hover{border-color:var(--teal);color:var(--teal)}
+.theme-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+nav .navlinks{margin-left:auto}
+@media(max-width:900px){nav .navlinks{margin-left:0}.theme-toggle{order:1;margin-left:auto;margin-right:-12px}.menu-btn{order:2}}
+@media (prefers-reduced-motion:no-preference){
+ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease,fill .35s ease,stroke .35s ease!important}
+ html.theme-anim .theme-toggle svg{animation:themeSwap .45s var(--ease)}
+}
+@keyframes themeSwap{from{opacity:0;transform:rotate(-70deg) scale(.6)}}
+
+/* ---- Footer ---- */
+footer{background:var(--foot-bg);color:var(--foot-fg);padding:clamp(56px,7vw,96px) 0 0;overflow:hidden}
+.ft-in{width:min(1680px,100% - clamp(32px,5vw,80px));margin:0 auto}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-start;gap:56px}
+.ft-about{max-width:340px}
+.ft-about p{font-size:.92rem;line-height:1.65;color:var(--foot-muted)}
+.ft-copy{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:28px;font-size:.78rem;color:var(--foot-head)}
+.ft-copy a{color:var(--foot-head);text-decoration:none;transition:color .2s ease}
+.ft-cols{display:flex;gap:clamp(48px,7vw,112px)}
+.ft-col{display:flex;flex-direction:column;gap:2px;min-width:132px}
+.ft-col h4{font:600 .68rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--foot-head);margin-bottom:14px}
+.ft-col a{font-size:.9rem;line-height:1.3;padding:6px 0;color:var(--foot-link);text-decoration:none;transition:color .2s ease}
+.ft-col a:hover,.ft-copy a:hover{color:var(--foot-accent)}
+.ft-col a:focus-visible,.ft-copy a:focus-visible{outline:2px solid var(--foot-accent);outline-offset:3px;border-radius:3px}
+.ft-word{margin-top:clamp(64px,9vw,128px);padding-bottom:clamp(10px,1.6vw,22px);line-height:0}
+.ft-word span{display:inline-block;white-space:nowrap;font:700 11.2vw/.74 "Space Grotesk",Inter,sans-serif;letter-spacing:-.045em;color:var(--foot-word);margin-left:-.035em;user-select:none}
+.ft-word em{font-style:normal;color:var(--foot-accent)}
+@media(max-width:900px){.ft-top{flex-direction:column;gap:44px}.ft-about{max-width:480px}.ft-cols{width:100%;justify-content:space-between;gap:24px}}
+@media(max-width:600px){
+ .ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:34px 24px}
+ .ft-company{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+ .ft-company h4{grid-column:1/-1}
+ .ft-col a{padding:12px 0}
+ .ft-copy{margin-top:22px}
+}
+
+/* ---- Brand polish: forest green + lime ---- */
+.hero-actions .btn:not(.secondary){background:#a3e635;border-color:#a3e635;color:#092d25}
+.hero-actions .btn:not(.secondary):hover{background:#b4ec52;border-color:#b4ec52}
+.hero h1 .orbit{position:relative;display:inline-block;isolation:isolate}
+.hero h1 .orbit:before{content:"";position:absolute;left:-.1em;right:-.1em;top:-.07em;bottom:-.13em;border:max(3px,.04em) solid #a3e635;border-radius:50%;transform:rotate(-7deg);z-index:-1;pointer-events:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.contact-band :focus-visible{outline-color:#a3e635}
+footer :focus-visible{outline-color:#8fcbb6}
+::selection{background:#a3e635;color:#092d25}
+::-moz-selection{background:#a3e635;color:#092d25}
+
+/* ---- Reduced motion: everything is shown statically ---- */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <nav aria-label="Main navigation">
+   <a class="brand" href="#home">BUILD <span>WITH</span> CHIDI</a>
+   <input class="menu-toggle" type="checkbox" id="menuToggle" aria-label="Toggle navigation">
+   <label class="menu-btn" for="menuToggle" aria-label="Toggle navigation menu"><span></span><span></span><span></span></label>
+   <div class="navlinks" id="navLinks">
+    <a href="#solutions">Solutions</a><a href="#websites">Websites</a><a href="#ai">AI Solutions</a><a href="#process">How it works</a><a href="#about">About</a>
+    <a class="btn" href="#contact">Let's talk</a>
+   </div>
+   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+  </nav>
+ </div>
+</header>
+
+<main id="home">
+ <div class="wrap">
+  <section class="hero">
+   <div>
+    
+    <h1>Ideas.<br><span>Built into</span><br><span class="orbit">reality.</span></h1>
+    <p class="hero-copy">We build professional websites and practical AI solutions that help businesses show up online, serve customers better and work smarter.</p>
+    <div class="hero-actions">
+     <a class="btn" href="#solutions">Explore what we build</a>
+     <a class="btn secondary" href="#contact">Start a project</a>
+    </div>
+    <div class="trustline"><span class="dot"></span><span><b>Two ways to move your business forward.</b> One practical approach.</span></div>
+   </div>
+   <div class="hero-visual" aria-label="Idea to reality animation">
+    <div class="idea" role="img" aria-label="Animation: an idea becomes a finished digital product">
+     
+     <div class="u u-top" style="left:0.000%;top:0.000%;width:100.000%;height:7.919%;--k:0"><i></i><i></i><i></i></div>
+     <div class="u u-brand" style="left:7.000%;top:13.348%;width:30.000%;height:3.167%;--k:1">BUILD&nbsp;<span>WITH</span>&nbsp;CHIDI</div>
+     <div class="u u-links" style="left:52.000%;top:13.348%;width:41.000%;height:3.167%;--k:1.4"><span>Solutions</span><span>Websites</span><span>AI Solutions</span></div>
+     <div class="u u-hero" style="left:7.000%;top:21.493%;width:86.000%;height:35.068%;--k:2"></div>
+     <div class="u u-orb" style="left:71.000%;top:29.412%;width:16.000%;height:18.100%;--k:2.8"></div>
+     <div class="u u-h" style="left:12.000%;top:26.584%;width:48.000%;--k:3.2">Ideas. Built into reality.</div>
+     <div class="u u-btn" style="left:12.000%;top:46.380%;width:19.000%;height:5.882%;--k:4">Let’s talk</div>
+     <div class="u u-tile t1" style="left:7.000%;top:61.086%;width:27.000%;height:30.543%;--k:4.6"></div>
+     <div class="u u-tile t2" style="left:36.500%;top:61.086%;width:27.000%;height:30.543%;--k:5.2"></div>
+     <div class="u u-tile t3" style="left:66.000%;top:61.086%;width:27.000%;height:30.543%;--k:5.8"></div>
+     <svg class="bp-svg" viewBox="0 0 1000 884" aria-hidden="true"><path class="gd" pathLength="1" d="M790 340H0" style="--i:0"/><path class="gd" pathLength="1" d="M790 340H1000" style="--i:0"/><path class="gd" pathLength="1" d="M790 340V0" style="--i:0"/><path class="gd" pathLength="1" d="M790 340V884" style="--i:0"/><path class="bp" pathLength="1" d="M0 70H1000" style="--i:0"/><circle class="bp" pathLength="1" cx="60" cy="35" r="8" style="--i:1.0"/><circle class="bp" pathLength="1" cx="90" cy="35" r="8" style="--i:1.3"/><circle class="bp" pathLength="1" cx="120" cy="35" r="8" style="--i:1.6"/><rect class="bp" pathLength="1" x="70" y="118" width="250" height="28" rx="14" style="--i:2"/><rect class="bp bp-nav" pathLength="1" x="589" y="126" width="87" height="12" rx="6" style="--i:3.0"/><rect class="bp bp-nav" pathLength="1" x="706" y="126" width="78" height="12" rx="6" style="--i:3.4"/><rect class="bp bp-nav" pathLength="1" x="814" y="126" width="116" height="12" rx="6" style="--i:3.8"/><rect class="bp" pathLength="1" x="70" y="190" width="860" height="310" rx="24" style="--i:4.5"/><circle class="bp" pathLength="1" cx="790" cy="340" r="80" style="--i:6"/><rect class="bp" pathLength="1" x="120" y="256" width="370" height="22" rx="11" style="--i:7"/><rect class="bp" pathLength="1" x="120" y="321" width="330" height="22" rx="11" style="--i:7.6"/><rect class="bp" pathLength="1" x="120" y="410" width="190" height="52" rx="26" style="--i:8.4"/><path class="bp" pathLength="1" d="M58 190H82M70 178V202" style="--i:9"/><path class="bp" pathLength="1" d="M918 190H942M930 178V202" style="--i:9"/><path class="bp" pathLength="1" d="M58 500H82M70 488V512" style="--i:9"/><path class="bp" pathLength="1" d="M918 500H942M930 488V512" style="--i:9"/><rect class="bp" pathLength="1" x="70" y="540" width="270" height="270" rx="14" style="--i:10.0"/><rect class="bp" pathLength="1" x="365" y="540" width="270" height="270" rx="14" style="--i:10.8"/><rect class="bp" pathLength="1" x="660" y="540" width="270" height="270" rx="14" style="--i:11.6"/><path class="bp gy" pathLength="1" d="M28 190H44M36 190V500M28 500H44" style="--i:12.4"/><path class="bp gy" pathLength="1" d="M70 842H930M70 834V850M930 834V850" style="--i:13"/></svg>
+     <div class="spark"></div><div class="ring"></div><div class="ring ring2"></div>
+    </div>
+       </div>
+  </section>
+ </div>
+
+ <section class="soft" id="solutions">
+  <div class="wrap">
+   <div class="section-head">
+    
+    <h2>Two solutions.<br>One goal: better business.</h2>
+    <p>Whether you need a stronger online presence or want to make everyday business tasks easier, Build With Chidi helps turn the idea into something useful.</p>
+   </div>
+   <div class="pillars">
+    <article class="pillar">
+     
+     <h3>Website Development</h3>
+     <p>Professional, responsive websites that give your business a credible home online and make it easier for people to understand what you offer.</p>
+     <ul><li>Business websites</li><li>E-commerce websites</li><li>Landing pages</li><li>Booking websites</li><li>Custom website builds</li><li>Mobile-friendly design</li></ul>
+     <a class="learn" href="#websites">Explore website development</a>
+    </article>
+    <article class="pillar">
+     
+     <h3>AI Solutions for Business</h3>
+     <p>Useful AI-powered tools that help businesses respond to customers, handle repetitive tasks and make day-to-day operations more efficient.</p>
+     <ul><li>AI virtual assistants</li><li>Website chatbots</li><li>Customer support tools</li><li>Enquiry handling</li><li>Workflow automation</li><li>Custom AI tools</li></ul>
+     <a class="learn" href="#ai">Explore AI solutions</a>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <section id="websites">
+  <div class="wrap service-layout">
+   <div class="service-copy">
+    
+    <h2>Your business deserves more than a social media page.</h2>
+    <p>A website gives your business a place you control to explain your services, display your products and turn visitors into enquiries or customers.</p>
+    <div class="service-list">
+     <div><b>Business websites</b><small>A clear, professional online presence for your brand.</small></div>
+     <div><b>E-commerce</b><small>Online stores where customers can browse and buy.</small></div>
+     <div><b>Landing pages</b><small>Focused pages for a product, service or campaign.</small></div>
+     <div><b>Booking websites</b><small>Help customers understand and request your services.</small></div>
+    </div>
+    <div class="service-includes"><b>A website project can include:</b><span>Page structure and design</span><span>Mobile and tablet layouts</span><span>Contact or enquiry pathways</span><span>Launch support and handover</span></div>
+    <a class="btn" href="#contact">Build your website</a>
+   </div>
+   <div class="visual-panel">
+    <div class="browser" style="width:100%;max-width:440px;transform:none">
+     <div class="browser-top"><i></i><i></i><i></i><div class="address">yourbusiness.com</div></div>
+     <div class="browser-page">
+      <div class="mini-nav"><span>YOUR BRAND</span><small>ABOUT &nbsp; SERVICES &nbsp; SHOP</small></div>
+      <div class="mini-hero"><small>MADE FOR YOUR CUSTOMERS</small><h3>Everything they need, in one place.</h3><p>Showcase your products and services with a website designed around your business.</p><span class="mini-cta">EXPLORE MORE</span></div>
+      <div class="preview-grid"><div class="preview-tile"></div><div class="preview-tile"></div><div class="preview-tile"></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="soft" id="ai">
+  <div class="wrap service-layout reverse">
+   <div class="service-copy">
+    
+    <h2>Let AI take care of the repetitive stuff.</h2>
+    <p>Give your business practical AI support. From answering common customer questions to connecting everyday tasks, the right solution can save time and improve how you serve people.</p>
+    <div class="service-list">
+     <div><b>AI virtual assistants</b><small>Assist website visitors and answer approved business questions.</small></div>
+     <div><b>Customer support chatbots</b><small>Handle common questions and guide customers to the next step.</small></div>
+     <div><b>Workflow automation</b><small>Connect routine tasks and reduce repetitive manual work.</small></div>
+     <div><b>Custom AI tools</b><small>Purpose-built tools for a specific business need.</small></div>
+    </div>
+    <div class="service-includes"><b>An AI project can include:</b><span>Use-case and workflow discovery</span><span>Business-specific instructions</span><span>Website or tool integration</span><span>Testing and refinement</span></div>
+    <a class="btn" href="#contact">Explore an AI solution</a>
+   </div>
+   <div class="visual-panel teal-panel">
+    <div class="device" aria-label="Illustrative phone showing a business AI assistant">
+     <div class="device-screen">
+      <div class="device-status"><span>9:41</span><span>●●● ▰</span></div>
+      <div class="app-head"><span class="app-avatar">A</span><span><b>Business Assistant</b><small>Online AI assistant</small></span></div>
+      <div class="chat-content">
+       <span class="chat-label">TODAY</span>
+       <div class="bubble user">Can AI really handle some of my daily business tasks?</div>
+       <div class="bubble">Yes! I can help automate repetitive tasks, manage enquiries, organise information and assist with customer communication.</div>
+       <div class="bubble user">So I don’t have to respond to every enquiry myself?</div>
+       <div class="bubble">Exactly! I can handle common questions, provide relevant information and collect important customer details, giving you more time to focus on running your business.</div>
+      </div>
+      <div class="chat-input"><span>Type your message…</span><span>↑</span></div>
+      <div class="device-home"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <div class="section-head"><h2>Who we help.</h2><p>You don't need to know the technical words. Tell us what you want to achieve, and we'll explain the options in plain language.</p></div>
+   <div class="who-grid">
+    <article class="who-card"><h3>Business owners</h3><p>You want customers to find you, understand what you sell and contact you easily.</p></article>
+    <article class="who-card"><h3>People with an idea</h3><p>You have something in mind but aren't sure how to start. We help you turn it into a clear first version.</p></article>
+    <article class="who-card"><h3>Professionals</h3><p>You want a website or portfolio that presents your work and experience clearly.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="soft" id="process">
+  <div class="wrap">
+   <div class="section-head"><h2>From idea to something real.</h2><p>You stay informed at each stage, from the first conversation and agreed scope to testing and handover.</p></div>
+   <div class="process">
+    <article class="process-card"><b>01</b><h3>Understand</h3><p>We discuss your business, goals and the problem you want to solve.</p></article>
+    <article class="process-card"><b>02</b><h3>Plan</h3><p>We agree on the right solution, features, scope and project direction.</p></article>
+    <article class="process-card"><b>03</b><h3>Build</h3><p>Your website or AI solution is designed, developed and reviewed.</p></article>
+    <article class="process-card"><b>04</b><h3>Launch</h3><p>We test, prepare the handover and get your solution ready to use.</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section id="about">
+  <div class="wrap about-grid">
+   <div class="about-mark"><div><strong>BUILD<br>WITH CHIDI.</strong><small>IDEAS. BUILT INTO REALITY.</small></div></div>
+   <div class="about-copy">
+    
+    <h2>Making useful technology more accessible to businesses.</h2>
+    <p>Build With Chidi is a digital solutions brand focused on website development and AI solutions for businesses.</p>
+    <p>The approach is straightforward: understand what a business is trying to achieve, choose the right tools and build a solution that is clear, useful and made for its customers.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <div class="wrap">
+   <div class="contact-band">
+    <div><h2>Let's build something useful for your business.</h2><p>Tell us what your business does, what you want to build or improve, and any features you have in mind. We will help you work out the right next step.</p></div>
+    <div class="contact-actions">
+     <a class="btn" href="https://wa.me/2349025676852?text=Hi%20Chidi%2C%20I%27d%20like%20to%20discuss%20a%20project%20for%20my%20business.">Discuss your project on WhatsApp</a>
+     <a class="btn secondary" href="mailto:buildwithchidi@gmail.com">Send an email</a>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="ft-in">
+  <div class="ft-top">
+   <div class="ft-about">
+    <p>Build With Chidi is a digital solutions brand focused on website development and AI solutions for businesses.</p>
+    <div class="ft-copy"><span>© <span id="year">2026</span> Build With Chidi</span><a href="#home">Back to top</a></div>
+   </div>
+   <div class="ft-cols" role="navigation" aria-label="Footer">
+    <div class="ft-col"><h4>Services</h4><a href="#websites">Website Development</a><a href="#ai">AI Solutions</a></div>
+    <div class="ft-col"><h4>Resources</h4><a href="#process">Our Process</a><a href="#contact">Contact</a></div>
+    <div class="ft-col ft-company"><h4>Company</h4><a href="#about">About Us</a><a href="https://x.com/Buildwithchidi_" target="_blank" rel="noopener noreferrer">X</a><a href="https://wa.me/2349025676852" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:buildwithchidi@gmail.com">Email</a></div>
+   </div>
+  </div>
+  <div class="ft-word" aria-hidden="true"><span>BUILD <em>WITH</em> CHIDI</span></div>
+ </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+/* Build With Chidi — motion layer. Animation only; no content is created or changed. */
+(()=>{
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+ const mk=(t,c)=>{const e=document.createElement(t);e.className=c;return e};
+
+ /* ---------- Scroll reveals (per element) ---------- */
+ const VARIANTS=['reveal-left','reveal-right','reveal-scale'];
+ function mark(el,delay=0,variant){if(!el||el.classList.contains('reveal'))return;el.classList.add('reveal');if(variant)el.classList.add(variant);el.style.setProperty('--d',delay+'s')}
+ const kids=el=>Array.from(el.children);
+ const seq=(els,{base=0,step=.1,variant}={})=>els.forEach((el,i)=>mark(el,base+i*step,variant));
+
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;io.unobserve(el);el.classList.add('in');
+  const d=parseFloat(el.style.getPropertyValue('--d'))||0;
+  /* once revealed, drop the helper classes so hover effects are never delayed */
+  setTimeout(()=>{el.classList.remove('reveal','in',...VARIANTS);el.style.removeProperty('--d')},(d+.6)*1000);
+ }),{threshold:.12,rootMargin:'0px 0px -3% 0px'});
+
+ /* Hero text + visual */
+ mark($('.hero h1'),.15);mark($('.hero-copy'),.3);mark($('.hero-actions'),.42);mark($('.trustline'),.55);
+ mark($('.hero-visual .idea'),.25,'reveal-right');
+
+ /* Section headings */
+ $$('.section-head').forEach(h=>seq(kids(h)));
+
+ /* What We Build */
+ $$('.pillar').forEach((p,i)=>mark(p,i*.15));
+
+ /* Service copy blocks (Website / AI) */
+ $$('.service-copy').forEach(c=>{
+  kids(c).forEach((k,i)=>{
+   if(k.classList.contains('service-list'))kids(k).forEach((d,j)=>mark(d,i*.08+j*.08));
+   else mark(k,i*.08);
+  });
+ });
+
+ /* Visuals */
+ mark($('#websites .visual-panel .browser'),.1,'reveal-scale');
+ mark($('#ai .device'),.1,'reveal-scale');
+
+ /* Why Build With Chidi / How We Work */
+ $$('.who-card').forEach((b,i)=>mark(b,(i%3)*.1));
+ $$('.process-card').forEach((c,i)=>mark(c,i*.12));
+
+ /* About */
+ mark($('.about-mark'),0,'reveal-left');
+ const ac=$('.about-copy');if(ac)seq(kids(ac),{base:.1,step:.1});
+
+ /* Contact */
+ const band=$('.contact-band');
+ if(band){
+  mark(band,0,'reveal-scale');
+  const left=band.firstElementChild;if(left)seq(kids(left),{base:.2,step:.1});
+  seq($$('.contact-actions .btn',band),{base:.55,step:.12});
+ }
+
+ /* Footer */
+ mark($('.ft-about'),0);$$('.ft-col').forEach((c,i)=>mark(c,.1+i*.1));mark($('.ft-word'),.2);
+
+ $$('.reveal').forEach(el=>io.observe(el));
+
+ /* ---------- Existing website preview: staged build-in ---------- */
+ function prep(page){const parts=$$('.mini-nav, .mini-hero, .mini-hero > *, .preview-tile',page);parts.forEach(p=>p.classList.add('dm'));page.classList.add('is-empty');return parts}
+ const showParts=(page,parts)=>{parts.forEach((p,i)=>p.style.setProperty('--dd',(.1+i*.085)+'s'));page.classList.remove('is-empty')};
+ const hideParts=(page,parts)=>{parts.forEach(p=>p.style.setProperty('--dd','0s'));page.classList.add('is-empty')};
+
+ /* ---------- Loop helper: cancellable, plays only while visible ---------- */
+ function loop(fn){
+  let id=0,running=false;
+  return{
+   start(){
+    if(running)return;running=true;const my=++id;
+    const wait=ms=>new Promise((res,rej)=>setTimeout(()=>my===id?res():rej(),ms));
+    (async()=>{try{while(my===id)await fn(wait)}catch(e){}})();
+   },
+   stop(){running=false;id++}
+  };
+ }
+ function whenVisible(target,ctl,threshold){
+  let vis=false;
+  const upd=()=>(vis&&!document.hidden)?ctl.start():ctl.stop();
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;upd()},{threshold}).observe(target);
+  document.addEventListener('visibilitychange',upd);
+ }
+
+ /* ---------- 1. HERO: "Ideas. Built into reality." ---------- */
+ (function idea(){
+  const root=$('.hero-visual .idea');if(!root)return;
+  root.classList.add('nt','anim');void root.offsetWidth;root.classList.remove('nt');
+  const PH=['p-spark','p-guides','p-draw','p-build','p-done','out'];
+  const reset=()=>{root.classList.add('nt');root.classList.remove(...PH);void root.offsetWidth;root.classList.remove('nt')};
+  let first=true;
+  const ctl=loop(async wait=>{
+   reset();await wait(first?1300:600);first=false;
+   root.classList.add('p-spark');await wait(1300);   /* a single point: the idea */
+   root.classList.add('p-guides');await wait(1200);  /* guides extend from it */
+   root.classList.add('p-draw');await wait(3300);    /* blueprint is drawn */
+   root.classList.add('p-build');await wait(2100);   /* blueprint becomes the finished interface */
+   root.classList.add('p-done');await wait(4600);    /* reality: hold */
+   root.classList.add('out');await wait(900);
+  });
+  whenVisible(root,ctl,.3);
+ })();
+
+ /* ---------- Website Development: browser search demo (moved from hero, unchanged) ---------- */
+ (function searchDemo(){
+  const browser=$('#websites .visual-panel .browser');if(!browser)return;
+  const page=$('.browser-page',browser),addr=$('.address',browser);if(!page||!addr)return;
+  const url=addr.textContent.trim()||'yourbusiness.com';
+  addr.textContent='';
+  const txt=mk('span','addr-text'),caret=mk('span','addr-caret'),go=mk('span','addr-go');
+  go.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="spin"></span>';
+  addr.append(txt,caret,go);
+  const parts=prep(page);
+  const sk=mk('div','bp-skel');sk.setAttribute('aria-hidden','true');
+  sk.innerHTML='<div class="sk-nav"><span></span><span></span></div><div class="sk-hero"><span class="w1"></span><span class="w2"></span><span class="w3"></span></div><div class="preview-grid"><div class="sk-tile"></div><div class="sk-tile"></div><div class="sk-tile"></div></div>';
+  page.appendChild(sk);
+  const bar=mk('div','demo-bar'),cur=mk('div','demo-cursor');cur.setAttribute('aria-hidden','true');
+  cur.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10.5 19z" fill="#10151b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  browser.append(bar,cur);
+
+  const cursorTo=(x,y,ms)=>{cur.style.transition=ms?`opacity .3s ease, transform ${ms}ms cubic-bezier(.45,.05,.25,1)`:'none';cur.style.transform=`translate(${x-4}px,${y-3}px)`;if(!ms)void cur.offsetWidth};
+  const addrPt=()=>({x:addr.offsetLeft+addr.clientLeft+34,y:addr.offsetTop+addr.offsetHeight/2});
+  const goPt=()=>({x:addr.offsetLeft+addr.clientLeft+go.offsetLeft+go.offsetWidth/2,y:addr.offsetTop+addr.clientTop+go.offsetTop+go.offsetHeight/2});
+  const ripple=p=>{const r=mk('div','demo-ripple');r.style.left=p.x+'px';r.style.top=p.y+'px';browser.appendChild(r);setTimeout(()=>r.remove(),700)};
+
+  function reset(){
+   txt.textContent='';caret.classList.remove('on');go.className='addr-go';
+   bar.style.transition='none';bar.style.width='0';bar.style.opacity='0';
+   hideParts(page,parts);sk.classList.remove('off');
+   cur.style.opacity='0';cursorTo(browser.offsetWidth*.78,browser.offsetHeight*.8,0);
+  }
+  let first=true;
+  const ctl=loop(async wait=>{
+   reset();
+   await wait(first?1500:900);first=false;
+   cur.style.opacity='1';await wait(200);
+   let p=addrPt();cursorTo(p.x,p.y,1000);await wait(1100);
+   ripple(p);caret.classList.add('on');go.classList.add('on');await wait(450);
+   for(const ch of url){txt.textContent+=ch;await wait(60+Math.random()*50)}
+   await wait(500);
+   p=goPt();cursorTo(p.x,p.y,650);await wait(750);
+   ripple(p);go.classList.add('press');await wait(180);go.classList.remove('press');
+   caret.classList.remove('on');go.classList.add('loading');cur.style.opacity='0';
+   bar.style.transition='none';bar.style.width='0';bar.style.opacity='1';void bar.offsetWidth;
+   bar.style.transition='width 1.1s cubic-bezier(.3,.6,.3,1)';bar.style.width='72%';await wait(1150);
+   bar.style.transition='width .3s ease-out';bar.style.width='100%';await wait(320);
+   sk.classList.add('off');showParts(page,parts);go.classList.remove('loading','on');
+   bar.style.transition='opacity .4s ease';bar.style.opacity='0';
+   await wait(5600);
+   hideParts(page,parts);sk.classList.remove('off');await wait(900);
+  });
+  whenVisible(browser,ctl,.35);
+ })();
+
+ /* ---------- 2. AI SOLUTIONS: existing chat plays back in place ---------- */
+ (function chat(){
+  const phone=$('#ai .device');if(!phone)return;
+  const content=$('.chat-content',phone),label=$('.chat-label',content),bubbles=$$('.bubble',content),input=$('.chat-input',phone);
+  if(!content||!bubbles.length)return;
+  const typing=mk('div','bubble typing');typing.setAttribute('aria-hidden','true');typing.innerHTML='<span></span><span></span><span></span>';
+  content.appendChild(typing);
+  const items=[label,...bubbles];items.forEach(i=>i&&i.classList.add('cm'));
+  const ph=input&&$('span:first-child',input),placeholder=ph?ph.textContent:'';
+  const resetInput=()=>{if(!ph)return;ph.classList.remove('typing-in');ph.textContent=placeholder};
+  const reset=()=>{items.forEach(i=>i&&i.classList.remove('show'));typing.classList.remove('on');input&&input.classList.remove('tap');resetInput()};
+  const ctl=loop(async wait=>{
+   reset();await wait(700);
+   label&&label.classList.add('show');await wait(600);
+   for(let i=0;i<bubbles.length;i++){
+    const b=bubbles[i];
+    if(b.classList.contains('user')){
+     /* customer types the message into the existing input bar, then sends it */
+     const text=b.textContent.trim();
+     if(ph){ph.textContent='';ph.classList.add('typing-in');const t=document.createElement('i');ph.appendChild(t);
+      await wait(400);
+      for(const ch of text){t.textContent+=ch;await wait(38+Math.random()*30)}
+     }
+     await wait(450);input&&input.classList.add('tap');await wait(260);input&&input.classList.remove('tap');
+     resetInput();b.classList.add('show');await wait(900);
+    }else{
+     typing.style.left=b.offsetLeft+'px';typing.style.top=b.offsetTop+'px';
+     await wait(250);typing.classList.add('on');await wait(1400);
+     typing.classList.remove('on');b.classList.add('show');await wait(1100);
+    }
+   }
+   await wait(3800);
+   items.forEach(i=>i&&i.classList.remove('show'));await wait(900);
+  });
+  whenVisible(phone,ctl,.45);
+ })();
+})();
+</script>
+<script>
+(function(){
+ var root=document.documentElement,btn=document.getElementById('themeToggle'),meta=document.getElementById('themeColor'),KEY='bwc-theme',timer;
+ if(!btn)return;
+ var isDark=function(){return root.getAttribute('data-theme')==='dark'};
+ function paint(){
+  var d=isDark(),label=d?'Switch to light mode':'Switch to dark mode';
+  btn.setAttribute('aria-label',label);btn.setAttribute('title',label);
+  if(meta)meta.setAttribute('content',d?'#10151b':'#ffffff');
+ }
+ function apply(t,save){
+  if(t==='dark')root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+  if(save){try{localStorage.setItem(KEY,t)}catch(e){}}
+  paint();
+ }
+ btn.addEventListener('click',function(){
+  root.classList.add('theme-anim');
+  apply(isDark()?'light':'dark',true);
+  clearTimeout(timer);timer=setTimeout(function(){root.classList.remove('theme-anim')},520);
+ });
+ window.addEventListener('storage',function(e){if(e.key===KEY)apply(e.newValue==='dark'?'dark':'light',false)});
+ paint();
+})();
+</script>
+<script>
+(function(){
+ var box=document.querySelector('.ft-word'),txt=box&&box.querySelector('span'),last=0;
+ if(!txt)return;
+ /* Fit BUILD WITH CHIDI to the footer width. Measured on a hidden clone so the live text never jumps. */
+ function fit(){
+  var w=box.clientWidth;if(!w)return;
+  last=w;
+  var m=txt.cloneNode(true);
+  m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;font-size:100px';
+  box.appendChild(m);var tw=m.getBoundingClientRect().width;box.removeChild(m);
+  if(tw)txt.style.fontSize=(100*w/tw*.995).toFixed(2)+'px';
+ }
+ fit();
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ window.addEventListener('load',fit);
+ /* re-fit on the next frame (never inside the observer callback) so resizing the text can't re-trigger the observer in the same frame */
+ var raf=0;
+ function schedule(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(box.clientWidth!==last)fit()})}
+ if(window.ResizeObserver)new ResizeObserver(schedule).observe(box);
+ else window.addEventListener('resize',schedule);
+})();
+</script>
+</body>
+</html>
